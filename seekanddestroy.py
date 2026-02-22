@@ -88,12 +88,11 @@ def seek(r, wallet, counter=None):
 
 def tune_cores(wallets):
 	cpu_count = multiprocessing.cpu_count()
-	# build candidate list: 1, 2, 4, 8 ... up to 2x logical cores, plus exact cpu_count
 	candidates = []
-	c = 4
-	while c <= cpu_count * 2:
+	c = 8
+	while c <= cpu_count * 3:
 		candidates.append(c)
-		c += 2
+		c += 8
 	candidates.append(cpu_count)
 	candidates.append(cpu_count + cpu_count // 2)
 	candidates = sorted(set(candidates))
