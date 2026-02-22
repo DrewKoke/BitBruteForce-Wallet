@@ -12,9 +12,7 @@ import datetime as dt
 import smtplib
 import os
 import multiprocessing
-from multiprocessing import Pool
 import binascii, hashlib, base58, ecdsa
-import pandas as pd
 
 
 def ripemd160(x):
@@ -28,7 +26,6 @@ cores=7
 
 
 def seek(r,wallet):
-	global num_threads
 	LOG_EVERY_N = 10000
 	start_time = dt.datetime.today().timestamp()
 	i = 0
@@ -59,14 +56,14 @@ def seek(r,wallet):
 		if str(pub) in wallet:
 			msg = "\nPublic: " + str(pub) + " ---- Private: " + str(priv) + "YEI"
 			text = msg
-                        #UNCOMMENT IF 2FA from gmail is activated, or risk missing your winning ticket;)
-                        #server = smtplib.SMTP("smtp.gmail.com", 587)
-                        #server.ehlo()
-                        #server.starttls()
-                        #server.login("example@gmail.com", "password")
-                        #fromaddr = "example@gmail.com"
-                        #toaddr = "example@gmail.com"
-                        #server.sendmail(fromaddr, toaddr, text)
+			#UNCOMMENT IF 2FA from gmail is activated, or risk missing your winning ticket;)
+			#server = smtplib.SMTP("smtp.gmail.com", 587)
+			#server.ehlo()
+			#server.starttls()
+			#server.login("example@gmail.com", "password")
+			#fromaddr = "example@gmail.com"
+			#toaddr = "example@gmail.com"
+			#server.sendmail(fromaddr, toaddr, text)
 			print(text)
 			with open('Wallets.txt','a') as f:
 				f.write(priv)
